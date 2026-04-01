@@ -15,14 +15,14 @@
   "dependencies": {
     "@ngrok/ngrok": "^1.7.0",
     "@plant-care/shared": "file:../shared",
-    "bullmq": "^5.71.0",
-    "drizzle-orm": "^0.45.1",
+    "bullmq": "^5.72.0",
+    "drizzle-orm": "^0.45.2",
     "drizzle-zod": "^0.8.3",
-    "hono": "^4.12.8",
+    "hono": "^4.12.9",
     "hono-rate-limiter": "^0.5.3",
     "http-status": "^2.1.0",
     "mjml": "^4.18.0",
-    "nodemailer": "^8.0.3",
+    "nodemailer": "^8.0.4",
     "zod": "^4.3.6"
   },
   "devDependencies": {
