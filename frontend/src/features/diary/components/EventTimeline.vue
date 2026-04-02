@@ -50,11 +50,11 @@
 
   const getUpcomingItemClasses = (item: ScheduleItem) => {
     if (item.diffDays < 0) {
-      return 'border border-amber-200/80 bg-amber-50/70 dark:border-amber-500/20 dark:bg-amber-950/20'
+      return 'border border-soil-300/80 bg-soil-100/75 dark:border-soil-500/30 dark:bg-soil-800/30'
     }
 
     if (item.diffDays === 0) {
-      return 'border border-emerald-200/80 bg-emerald-50/60 dark:border-emerald-500/20 dark:bg-emerald-950/30'
+      return 'border border-plant-200/80 bg-plant-50/70 dark:border-plant-500/30 dark:bg-plant-900/30'
     }
 
     return 'border border-transparent'
@@ -214,7 +214,7 @@
           leave-to="opacity-0"
         >
           <div
-            class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+            class="bg-plant-950/35 fixed inset-0 backdrop-blur-sm"
             aria-hidden="true"
           />
         </TransitionChild>
@@ -230,23 +230,19 @@
               leave-from="opacity-100 scale-100"
               leave-to="opacity-0 scale-90"
             >
-              <DialogPanel
-                class="w-full max-w-lg overflow-hidden rounded-3xl border border-white/20 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
-              >
+              <DialogPanel class="ui-modal-panel max-w-lg overflow-hidden">
                 <div class="p-5 sm:p-6">
-                  <DialogTitle
-                    class="text-lg font-bold text-slate-900 dark:text-slate-100"
-                  >
+                  <DialogTitle class="ui-modal-title">
                     Record Care
                   </DialogTitle>
 
-                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                  <p class="ui-modal-subtitle">
                     Add an optional note about what you did.
                   </p>
 
                   <div class="mt-4">
                     <label
-                      class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200"
+                      class="text-soil-700 dark:text-soil-200 mb-1.5 block text-sm font-medium"
                     >
                       Notes (optional)
                     </label>
@@ -255,21 +251,21 @@
                       rows="3"
                       maxlength="1000"
                       placeholder="e.g. watered thoroughly until runoff"
-                      class="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 transition-all hover:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-100 dark:placeholder-slate-500 dark:hover:bg-slate-950/60"
+                      class="ui-input-soft"
                     />
                   </div>
 
                   <div class="mt-5 flex flex-col gap-3 sm:flex-row">
                     <button
                       type="button"
-                      class="flex-1 rounded-xl border border-slate-200 px-4 py-3 font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                      class="ui-btn-secondary flex-1"
                       @click="closeCompleteDialog"
                     >
                       Cancel
                     </button>
                     <button
                       type="button"
-                      class="flex-1 rounded-xl bg-emerald-600 px-4 py-3 font-medium text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-emerald-500 active:scale-95"
+                      class="ui-btn-primary flex-1"
                       @click="confirmComplete"
                     >
                       Record Care
@@ -284,7 +280,7 @@
     </TransitionRoot>
 
     <div class="flex items-center justify-between">
-      <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100">
+      <h2 class="text-plant-900 dark:text-plant-50 text-2xl font-bold">
         Activity
       </h2>
     </div>
@@ -297,17 +293,15 @@
           : 'grid-rows-[auto]'
       "
     >
-      <div
-        class="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
-      >
-        <div class="border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-          <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+      <div class="ui-card flex min-h-0 flex-col overflow-hidden">
+        <div class="border-soil-200 dark:border-plant-700 border-b px-4 py-3">
+          <h3 class="text-soil-700 dark:text-soil-200 text-sm font-semibold">
             Coming Up
           </h3>
         </div>
 
         <div v-if="upcomingSchedulesAll.length === 0" class="px-4 py-4">
-          <p class="text-sm text-slate-500 dark:text-slate-400">
+          <p class="text-soil-500 dark:text-soil-400 text-sm">
             No care reminders yet. Add one when creating or editing a plant.
           </p>
         </div>
@@ -322,30 +316,31 @@
             >
               <div class="flex min-w-0 flex-1 items-start gap-3 text-left">
                 <div
-                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-lg shadow-sm dark:border-slate-800 dark:bg-slate-950/60"
+                  class="border-soil-200 bg-paper-light dark:border-plant-700 dark:bg-plant-900/40 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-lg shadow-sm"
                 >
                   {{ getEventIcon(item.actionId) }}
                 </div>
                 <div class="min-w-0 flex-1">
                   <p
-                    class="text-sm font-medium text-slate-900 dark:text-slate-100"
+                    class="text-plant-900 dark:text-plant-50 text-sm font-medium"
                   >
                     <span>{{
                       getEventLabel(item.actionId, customActionNameById)
                     }}</span>
                     for
-                    <span class="font-bold text-emerald-700">{{
-                      item.plantName
-                    }}</span>
+                    <span
+                      class="text-plant-700 dark:text-plant-300 font-bold"
+                      >{{ item.plantName }}</span
+                    >
                   </p>
                   <p
                     class="mt-0.5 text-xs"
                     :class="
                       item.diffDays < 0
-                        ? 'text-amber-700 dark:text-amber-300'
+                        ? 'text-soil-700 dark:text-soil-200'
                         : item.diffDays <= 2
-                          ? 'text-amber-600 dark:text-amber-300'
-                          : 'text-slate-500 dark:text-slate-400'
+                          ? 'text-soil-600 dark:text-soil-200'
+                          : 'text-soil-500 dark:text-soil-400'
                     "
                   >
                     {{ formatDueLabel(item.diffDays) }} •
@@ -356,7 +351,7 @@
                   </p>
                   <div v-if="item.notes" class="mt-1">
                     <p
-                      class="inline-flex max-w-full items-start gap-1 rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-700 shadow-sm dark:bg-slate-800/60 dark:text-slate-200"
+                      class="border-soil-200 bg-paper-light text-soil-700 dark:border-plant-700 dark:bg-plant-900/40 dark:text-soil-200 inline-flex max-w-full items-start gap-1 rounded-lg border px-2 py-1 text-xs shadow-sm"
                       :title="item.notes"
                     >
                       <span class="min-w-0 wrap-break-word">{{
@@ -370,7 +365,7 @@
               <button
                 v-if="canCompleteItem(item)"
                 type="button"
-                class="ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                class="ui-btn-icon ml-2"
                 @click.stop="openCompleteDialog(item)"
                 :disabled="isCompleting(item.key)"
                 aria-label="Add note"
@@ -382,11 +377,11 @@
               <button
                 v-if="canCompleteItem(item)"
                 type="button"
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border shadow-sm transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                class="ui-btn-icon flex border shadow-sm transition-all"
                 :class="
                   isCompleting(item.key)
-                    ? 'border-emerald-600 bg-emerald-600 text-white shadow-emerald-500/20'
-                    : 'border-emerald-300 bg-white text-emerald-600 hover:bg-emerald-50 dark:border-emerald-500/60 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-slate-800'
+                    ? 'border-plant-600 bg-plant-600 shadow-plant-500/20 text-white'
+                    : 'border-plant-300 bg-paper-light text-plant-600 hover:bg-plant-50 dark:border-plant-500/60 dark:bg-plant-950 dark:text-plant-300 dark:hover:bg-plant-900'
                 "
                 @click.stop="completeItemQuick(item)"
                 :disabled="isCompleting(item.key)"
@@ -402,13 +397,11 @@
 
       <div
         v-if="props.showHistoryCard"
-        class="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
+        class="ui-card flex min-h-0 flex-col overflow-hidden"
       >
-        <div class="border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+        <div class="border-soil-200 dark:border-plant-700 border-b px-4 py-3">
           <div class="flex items-center justify-between gap-3">
-            <h3
-              class="text-sm font-semibold text-slate-700 dark:text-slate-200"
-            >
+            <h3 class="text-soil-700 dark:text-soil-200 text-sm font-semibold">
               History
             </h3>
 
@@ -416,12 +409,12 @@
               v-if="enrichedEvents.length > HISTORY_PAGE_SIZE"
               class="flex items-center gap-2"
             >
-              <span class="text-xs text-slate-500 dark:text-slate-400">
+              <span class="text-soil-500 dark:text-soil-400 text-xs">
                 {{ historyPageSafe }} / {{ historyTotalPages }}
               </span>
               <button
                 type="button"
-                class="inline-flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-700 active:scale-95 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                class="ui-btn-icon"
                 :disabled="!canHistoryPrev"
                 @click="historyPrev"
                 aria-label="Previous history page"
@@ -431,7 +424,7 @@
               </button>
               <button
                 type="button"
-                class="inline-flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-700 active:scale-95 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                class="ui-btn-icon"
                 :disabled="!canHistoryNext"
                 @click="historyNext"
                 aria-label="Next history page"
@@ -447,7 +440,7 @@
           v-if="enrichedEvents.length === 0"
           class="flex min-h-60 flex-1 flex-col items-center justify-center gap-4 px-4 pb-6 text-center opacity-60"
         >
-          <CalendarIcon class="size-12 text-slate-400" aria-hidden="true" />
+          <CalendarIcon class="text-soil-400 size-12" aria-hidden="true" />
           <p class="text-sm">No care entries yet.</p>
         </div>
 
@@ -459,28 +452,28 @@
               class="flex items-start gap-3 rounded-xl px-3 py-3"
             >
               <div
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-lg shadow-sm dark:border-slate-800 dark:bg-slate-950/60"
+                class="border-soil-200 bg-paper-light dark:border-plant-700 dark:bg-plant-900/40 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-lg shadow-sm"
               >
                 {{ getEventIcon(event.actionId) }}
               </div>
               <div class="min-w-0 flex-1">
                 <p
-                  class="text-sm font-medium text-slate-900 dark:text-slate-100"
+                  class="text-plant-900 dark:text-plant-50 text-sm font-medium"
                 >
                   <span>{{
                     getEventLabel(event.actionId, customActionNameById)
                   }}</span>
                   for
-                  <span class="font-bold text-emerald-700">{{
+                  <span class="text-plant-700 dark:text-plant-300 font-bold">{{
                     event.plantName
                   }}</span>
                 </p>
-                <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p class="text-soil-500 dark:text-soil-400 mt-0.5 text-xs">
                   {{ formatRelativeDay(event.date) }}
                 </p>
                 <div v-if="event.notes" class="mt-1">
                   <p
-                    class="inline-flex max-w-full items-start gap-1 rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-700 shadow-sm dark:bg-slate-800/60 dark:text-slate-200"
+                    class="border-soil-200 bg-paper-light text-soil-700 dark:border-plant-700 dark:bg-plant-900/40 dark:text-soil-200 inline-flex max-w-full items-start gap-1 rounded-lg border px-2 py-1 text-xs shadow-sm"
                     :title="event.notes"
                   >
                     <span class="min-w-0 wrap-break-word">{{

@@ -64,12 +64,12 @@
 <template>
   <section class="flex flex-col gap-6">
     <div class="flex items-center gap-4">
-      <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100">
+      <h2 class="text-plant-900 dark:text-plant-50 text-2xl font-bold">
         My Plants
       </h2>
       <button
         @click="emit('add-plant')"
-        class="flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 font-medium text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-emerald-500 active:scale-95"
+        class="ui-btn-elevated-sm flex items-center gap-2"
       >
         <PlusIcon class="size-5" aria-hidden="true" />
         Add Plant
@@ -79,19 +79,17 @@
     <!-- Empty State -->
     <div
       v-if="plants.length === 0"
-      class="rounded-2xl border border-emerald-100 bg-white/50 p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900/40"
+      class="ui-card border-plant-200 dark:bg-plant-900/40 bg-white/50 p-8 text-center"
     >
       <div
-        class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-500"
+        class="bg-plant-100 text-plant-500 mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full"
       >
         <PlantIcon class="size-8" aria-hidden="true" />
       </div>
-      <h3
-        class="mb-2 text-lg font-semibold text-emerald-900 dark:text-slate-100"
-      >
+      <h3 class="text-plant-900 dark:text-plant-50 mb-2 text-lg font-semibold">
         No plants yet
       </h3>
-      <p class="text-emerald-700/70 dark:text-slate-300">
+      <p class="text-plant-700/70 dark:text-plant-200">
         Click 'Add Plant' to start your indoor garden journey.
       </p>
     </div>
@@ -106,13 +104,13 @@
         @click="emit('edit-plant', { plantId: card.plant.id })"
         @keydown.enter.prevent="emit('edit-plant', { plantId: card.plant.id })"
         @keydown.space.prevent="emit('edit-plant', { plantId: card.plant.id })"
-        class="group relative flex cursor-pointer flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:border-emerald-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-emerald-400 dark:focus-visible:ring-offset-slate-950"
+        class="ui-card group hover:border-plant-400 focus-visible:ring-plant-500 dark:hover:border-plant-500 dark:focus-visible:ring-offset-plant-900 relative flex cursor-pointer flex-col items-center gap-4 p-6 text-center transition-all duration-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
       >
         <Popover v-slot="{ open, close }" class="absolute top-3 right-3">
           <PopoverButton as="template">
             <button
               type="button"
-              class="inline-flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 opacity-0 shadow-sm transition-all group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-rose-50 hover:text-rose-600 active:scale-95 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300 dark:hover:bg-rose-950/20 dark:hover:text-rose-200"
+              class="ui-btn-icon-danger opacity-0 transition-all group-focus-within:opacity-100 group-hover:opacity-100"
               :class="open ? 'opacity-100' : ''"
               title="Remove plant"
               aria-label="Remove plant"
@@ -135,13 +133,13 @@
               leave-to="opacity-0 scale-95"
             >
               <PopoverPanel
-                class="absolute right-0 z-20 mt-2 w-72 origin-top-right rounded-2xl border border-slate-200 bg-white p-4 text-left text-sm text-slate-700 shadow-xl focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+                class="border-soil-200 bg-paper-light text-plant-700 dark:border-plant-700 dark:bg-plant-800 dark:text-plant-200 absolute right-0 z-20 mt-2 w-72 origin-top-right rounded-2xl border p-4 text-left text-sm shadow-xl focus:outline-none"
               >
                 <div @click.stop>
-                  <p class="font-semibold text-slate-900 dark:text-slate-100">
+                  <p class="text-plant-900 dark:text-plant-50 font-semibold">
                     Remove plant?
                   </p>
-                  <p class="mt-1 text-slate-600 dark:text-slate-300">
+                  <p class="text-soil-600 dark:text-soil-300 mt-1">
                     This will permanently remove
                     <span class="font-medium">{{ card.plant.name }}</span
                     >.
@@ -150,14 +148,14 @@
                   <div class="mt-4 flex items-center justify-end gap-2">
                     <button
                       type="button"
-                      class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                      class="ui-btn-secondary-sm"
                       @click="close()"
                     >
                       Cancel
                     </button>
                     <button
                       type="button"
-                      class="rounded-xl bg-rose-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-500"
+                      class="ui-btn-danger-sm"
                       @click="
                         (emit('remove-plant', { plantId: card.plant.id }),
                         close())
@@ -173,12 +171,12 @@
         </Popover>
 
         <div
-          class="mb-2 flex h-24 w-24 items-center justify-center rounded-full bg-linear-to-br from-emerald-100 to-green-100 text-emerald-600 shadow-inner transition-transform duration-300 group-hover:scale-105"
+          class="from-plant-100 to-plant-50 text-plant-600 mb-2 flex h-24 w-24 items-center justify-center rounded-full bg-linear-to-br shadow-inner transition-transform duration-300 group-hover:scale-105"
         >
           <PlantIcon class="size-12" aria-hidden="true" />
         </div>
         <div>
-          <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">
+          <h3 class="text-plant-900 dark:text-plant-50 text-lg font-bold">
             {{ card.plant.name }}
           </h3>
 
@@ -188,12 +186,12 @@
           >
             <span class="sr-only">Last care entry</span>
             <span
-              class="self-center text-sm font-semibold text-slate-600 dark:text-slate-300"
+              class="text-soil-600 dark:text-soil-300 self-center text-sm font-semibold"
             >
               Done
             </span>
             <span
-              class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700 shadow-sm dark:bg-emerald-950/30 dark:text-emerald-200"
+              class="ui-badge-success"
               :title="
                 getEventLabel(card.lastEvent.actionId, customActionNameById)
               "
@@ -206,14 +204,14 @@
               }}</span>
             </span>
             <span
-              class="self-center text-sm font-semibold text-slate-600 dark:text-slate-300"
+              class="text-soil-600 dark:text-soil-300 self-center text-sm font-semibold"
               :title="formatCalendarDate(card.lastEvent.iso)"
             >
               {{ formatRelativeDay(card.lastEvent.iso) }}
             </span>
           </div>
 
-          <p v-else class="mt-1 text-xs text-slate-400 dark:text-slate-500">
+          <p v-else class="text-soil-400 dark:text-soil-500 mt-1 text-xs">
             No care entries yet
           </p>
         </div>

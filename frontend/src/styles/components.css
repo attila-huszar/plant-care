@@ -1,49 +1,667 @@
 @layer components {
-  /* ------------------------------------------------ */
-  /* BUTTONS                                          */
-  /* ------------------------------------------------ */
-
-  .btn-primary {
-    @apply bg-plant-500 hover:bg-plant-400 dark:bg-plant-600 dark:hover:bg-plant-500 rounded-xl px-4 py-2 text-white shadow transition;
+  .ui-btn-primary {
+    @apply rounded-xl px-4 py-3 font-semibold shadow-md transition-all duration-200 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60;
+    color: var(--color-paper-light);
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-plant-400) 70%, var(--color-paper-light)),
+      color-mix(in oklab, var(--color-plant-600) 88%, var(--color-soil-200))
+    );
+    box-shadow:
+      0 14px 28px -18px
+        color-mix(in oklab, var(--color-plant-800) 80%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 18%, transparent);
   }
 
-  .btn-secondary {
-    @apply bg-water-400 hover:bg-water-300 dark:bg-water-500 dark:hover:bg-water-400 rounded-xl px-4 py-2 text-white transition;
+  .ui-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 18px 32px -18px
+        color-mix(in oklab, var(--color-plant-800) 85%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 22%, transparent);
   }
 
-  .btn-soft {
-    @apply bg-paper border-plant-200 hover:bg-plant-100 dark:border-plant-700 rounded-xl border px-4 py-2 transition dark:bg-[#24322b];
+  .ui-btn-primary-sm {
+    @apply rounded-xl px-4 py-2 text-sm font-semibold shadow-sm transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    color: var(--color-paper-light);
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-plant-400) 72%, var(--color-paper-light)),
+      color-mix(in oklab, var(--color-plant-600) 90%, var(--color-soil-200))
+    );
+    box-shadow:
+      0 10px 22px -16px
+        color-mix(in oklab, var(--color-plant-800) 78%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 16%, transparent);
   }
 
-  /* ------------------------------------------------ */
-  /* INPUTS                                           */
-  /* ------------------------------------------------ */
-
-  .input-plant {
-    @apply border-plant-200 focus:ring-plant-300 dark:border-plant-700 dark:focus:ring-plant-500 rounded-lg border bg-white px-3 py-2 focus:ring-2 focus:outline-none dark:bg-[#24322b];
+  .ui-btn-primary-sm:hover {
+    transform: translateY(-1px);
   }
 
-  /* ------------------------------------------------ */
-  /* CARD                                             */
-  /* ------------------------------------------------ */
-
-  .card-plant {
-    @apply bg-paper border-plant-200 dark:border-plant-700 rounded-2xl border p-6 shadow-md dark:bg-[#24322b];
+  .ui-btn-secondary {
+    @apply rounded-xl border px-4 py-3 font-medium transition-colors;
+    border-color: color-mix(
+      in oklab,
+      var(--color-soil-200) 85%,
+      var(--color-paper-light)
+    );
+    background: color-mix(
+      in oklab,
+      var(--color-paper-light) 84%,
+      var(--color-paper-dark)
+    );
+    color: color-mix(
+      in oklab,
+      var(--color-plant-700) 90%,
+      var(--color-plant-950)
+    );
   }
 
-  /* ------------------------------------------------ */
-  /* EVENT BADGES                                     */
-  /* ------------------------------------------------ */
-
-  .badge-water {
-    @apply bg-water-200 text-water-500 rounded-full px-2 py-1 text-xs;
+  .ui-btn-secondary:hover {
+    background: color-mix(
+      in oklab,
+      var(--color-plant-50) 92%,
+      var(--color-paper-light)
+    );
   }
 
-  .badge-fertilize {
-    @apply bg-plant-200 text-plant-700 rounded-full px-2 py-1 text-xs;
+  .dark .ui-btn-secondary {
+    border-color: color-mix(
+      in oklab,
+      var(--color-plant-700) 55%,
+      var(--color-paper-light)
+    );
+    background: color-mix(
+      in oklab,
+      var(--color-paper) 88%,
+      var(--color-plant-950)
+    );
+    color: color-mix(
+      in oklab,
+      var(--color-paper-light) 88%,
+      var(--color-paper-dark)
+    );
   }
 
-  .badge-repot {
-    @apply bg-soil-200 text-soil-500 rounded-full px-2 py-1 text-xs;
+  .dark .ui-btn-secondary:hover {
+    background: color-mix(
+      in oklab,
+      var(--color-plant-900) 72%,
+      var(--color-plant-950)
+    );
+  }
+
+  .ui-btn-secondary-sm {
+    @apply rounded-xl border px-3 py-2 text-sm font-medium transition-colors;
+    border-color: color-mix(
+      in oklab,
+      var(--color-soil-200) 85%,
+      var(--color-paper-light)
+    );
+    background: color-mix(
+      in oklab,
+      var(--color-paper-light) 86%,
+      var(--color-paper-dark)
+    );
+    color: color-mix(
+      in oklab,
+      var(--color-plant-700) 90%,
+      var(--color-plant-950)
+    );
+  }
+
+  .ui-btn-secondary-sm:hover {
+    background: color-mix(
+      in oklab,
+      var(--color-plant-50) 92%,
+      var(--color-paper-light)
+    );
+  }
+
+  .dark .ui-btn-secondary-sm {
+    border-color: color-mix(
+      in oklab,
+      var(--color-plant-700) 55%,
+      var(--color-paper-light)
+    );
+    background: color-mix(
+      in oklab,
+      var(--color-paper) 88%,
+      var(--color-plant-950)
+    );
+    color: color-mix(
+      in oklab,
+      var(--color-paper-light) 88%,
+      var(--color-paper-dark)
+    );
+  }
+
+  .dark .ui-btn-secondary-sm:hover {
+    background: color-mix(
+      in oklab,
+      var(--color-plant-900) 72%,
+      var(--color-plant-950)
+    );
+  }
+
+  .ui-btn-danger-sm {
+    @apply bg-danger-600 hover:bg-danger-500 rounded-xl px-3 py-2 text-sm font-semibold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    color: var(--color-paper-dark);
+  }
+
+  .ui-btn-elevated {
+    @apply relative inline-flex items-center justify-center overflow-hidden rounded-xl px-4 py-3 font-semibold shadow-lg transition-all duration-200 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60;
+    border: 1px solid
+      color-mix(in oklab, var(--color-paper-dark) 28%, transparent);
+    color: var(--color-plant-950);
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-plant-200) 54%, var(--color-paper-light)),
+      color-mix(in oklab, var(--color-plant-400) 68%, var(--color-soil-100))
+    );
+    box-shadow:
+      0 16px 30px -16px
+        color-mix(in oklab, var(--color-plant-800) 90%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 42%, transparent);
+  }
+
+  .ui-btn-elevated::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--color-paper-light) 16%, transparent) 0px,
+      color-mix(in oklab, var(--color-paper-light) 16%, transparent) 12px,
+      transparent 12px,
+      transparent 24px
+    );
+    pointer-events: none;
+  }
+
+  .ui-btn-elevated:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-plant-100) 48%, var(--color-paper-light)),
+      color-mix(in oklab, var(--color-plant-300) 64%, var(--color-soil-100))
+    );
+    color: var(--color-plant-950);
+    box-shadow:
+      0 20px 34px -18px
+        color-mix(in oklab, var(--color-plant-800) 95%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 48%, transparent);
+  }
+
+  .ui-btn-elevated:focus-visible {
+    outline: 2px solid
+      color-mix(in oklab, var(--color-paper-light) 58%, var(--color-paper-dark));
+    outline-offset: 3px;
+  }
+
+  .ui-btn-elevated > * {
+    @apply relative z-10;
+  }
+
+  .ui-btn-elevated-sm {
+    @apply relative inline-flex items-center justify-center overflow-hidden rounded-xl px-4 py-2 text-sm font-semibold shadow-lg transition-all duration-200 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60;
+    border: 1px solid
+      color-mix(in oklab, var(--color-paper-dark) 28%, transparent);
+    color: var(--color-plant-950);
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-plant-200) 58%, var(--color-paper-light)),
+      color-mix(in oklab, var(--color-plant-400) 72%, var(--color-soil-100))
+    );
+    box-shadow:
+      0 14px 28px -18px
+        color-mix(in oklab, var(--color-plant-800) 88%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 42%, transparent);
+  }
+
+  .ui-btn-elevated-sm::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--color-paper-light) 16%, transparent) 0px,
+      color-mix(in oklab, var(--color-paper-light) 16%, transparent) 12px,
+      transparent 12px,
+      transparent 24px
+    );
+    pointer-events: none;
+  }
+
+  .ui-btn-elevated-sm:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-plant-100) 52%, var(--color-paper-light)),
+      color-mix(in oklab, var(--color-plant-300) 68%, var(--color-soil-100))
+    );
+    color: var(--color-plant-950);
+    box-shadow:
+      0 18px 30px -18px
+        color-mix(in oklab, var(--color-plant-800) 94%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 48%, transparent);
+  }
+
+  .ui-btn-elevated-sm:focus-visible {
+    outline: 2px solid
+      color-mix(in oklab, var(--color-paper-light) 58%, var(--color-paper-dark));
+    outline-offset: 3px;
+  }
+
+  .ui-btn-elevated-sm > * {
+    @apply relative z-10;
+  }
+
+  .ui-btn-icon {
+    @apply border-plant-200 bg-paper-light text-plant-600 hover:bg-plant-100 hover:text-plant-700 dark:border-plant-700 dark:bg-paper dark:text-plant-300 dark:hover:bg-plant-900/40 dark:hover:text-plant-100 inline-flex size-9 items-center justify-center rounded-xl border shadow-sm transition-colors active:scale-95 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .ui-btn-icon-danger {
+    @apply border-plant-200 bg-paper-light text-plant-600 dark:border-plant-700 dark:bg-paper dark:text-plant-300 hover:bg-danger-50 hover:text-danger-600 dark:hover:bg-danger-950/20 dark:hover:text-danger-200 inline-flex size-9 items-center justify-center rounded-xl border shadow-sm transition-colors active:scale-95 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .ui-input {
+    @apply border-plant-200 bg-paper-light text-plant-900 placeholder-soil-400 focus:border-plant-500 focus:ring-plant-400 dark:border-plant-700 dark:bg-paper dark:text-plant-100 dark:placeholder-soil-300 w-full rounded-xl border px-4 py-3 shadow-sm transition-all focus:ring-2 focus:outline-none;
+  }
+
+  .ui-input::placeholder {
+    color: color-mix(
+      in oklab,
+      var(--color-soil-500) 72%,
+      var(--color-paper-light)
+    );
+    opacity: 1;
+  }
+
+  .dark .ui-input::placeholder {
+    color: color-mix(
+      in oklab,
+      var(--color-paper-light) 68%,
+      var(--color-soil-300)
+    );
+  }
+
+  .ui-input-soft {
+    @apply border-soil-200 bg-paper text-plant-900 hover:bg-paper-light focus:border-plant-500 focus:ring-plant-400 dark:border-plant-700 dark:bg-paper dark:text-plant-100 dark:placeholder-soil-300 dark:hover:bg-paper-light w-full rounded-xl border px-4 py-3 transition-all focus:ring-2 focus:outline-none;
+  }
+
+  .ui-input-soft::placeholder {
+    color: color-mix(
+      in oklab,
+      var(--color-soil-500) 72%,
+      var(--color-paper-light)
+    );
+    opacity: 1;
+  }
+
+  .dark .ui-input-soft::placeholder {
+    color: color-mix(
+      in oklab,
+      var(--color-paper-light) 68%,
+      var(--color-soil-300)
+    );
+  }
+
+  .ui-input-compact {
+    @apply border-soil-200 bg-paper-light text-plant-900 focus:border-plant-500 focus:ring-plant-400 dark:border-plant-700 dark:bg-paper dark:text-plant-100 w-full rounded-xl border px-3 py-2 text-sm shadow-sm transition-all focus:ring-2 focus:outline-none;
+  }
+
+  .ui-input-compact::placeholder {
+    color: color-mix(
+      in oklab,
+      var(--color-soil-500) 72%,
+      var(--color-paper-light)
+    );
+    opacity: 1;
+  }
+
+  .dark .ui-input-compact::placeholder {
+    color: color-mix(
+      in oklab,
+      var(--color-paper-light) 68%,
+      var(--color-soil-300)
+    );
+  }
+
+  .ui-textarea {
+    @apply border-soil-200 bg-paper-light text-plant-900 focus:border-plant-500 focus:ring-plant-400 dark:border-plant-700 dark:bg-paper dark:text-plant-100 dark:placeholder-soil-300 w-full resize-none rounded-xl border px-3 py-2 text-sm shadow-sm transition-all focus:ring-2 focus:outline-none;
+  }
+
+  .ui-textarea::placeholder {
+    color: color-mix(
+      in oklab,
+      var(--color-soil-500) 72%,
+      var(--color-paper-light)
+    );
+    opacity: 1;
+  }
+
+  .dark .ui-textarea::placeholder {
+    color: color-mix(
+      in oklab,
+      var(--color-paper-light) 68%,
+      var(--color-soil-300)
+    );
+  }
+
+  .ui-card {
+    @apply rounded-2xl border shadow-sm backdrop-blur-sm;
+    border-color: color-mix(
+      in oklab,
+      var(--color-soil-200) 82%,
+      var(--color-paper-light)
+    );
+    background: color-mix(
+      in oklab,
+      var(--color-paper-light) 78%,
+      var(--color-paper-dark)
+    );
+    box-shadow:
+      0 18px 40px -28px
+        color-mix(in oklab, var(--color-plant-700) 28%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 72%, transparent);
+  }
+
+  .dark .ui-card {
+    border-color: color-mix(
+      in oklab,
+      var(--color-plant-700) 52%,
+      var(--color-paper-light)
+    );
+    background: color-mix(
+      in oklab,
+      var(--color-paper) 86%,
+      var(--color-plant-950)
+    );
+    box-shadow:
+      0 22px 40px -30px
+        color-mix(in oklab, var(--color-plant-950) 55%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 5%, transparent);
+  }
+
+  .ui-card-muted {
+    @apply rounded-2xl border p-5 backdrop-blur-sm;
+    border-color: color-mix(
+      in oklab,
+      var(--color-soil-200) 78%,
+      var(--color-paper-light)
+    );
+    background: color-mix(
+      in oklab,
+      var(--color-paper-light) 70%,
+      var(--color-paper-dark)
+    );
+  }
+
+  .dark .ui-card-muted {
+    border-color: color-mix(
+      in oklab,
+      var(--color-plant-700) 48%,
+      var(--color-paper-light)
+    );
+    background: color-mix(
+      in oklab,
+      var(--color-paper) 82%,
+      var(--color-plant-950)
+    );
+  }
+
+  .ui-alert-error {
+    @apply border-danger-200 bg-danger-50 text-danger-700 dark:border-danger-900/50 dark:bg-danger-950/30 dark:text-danger-200 rounded-xl border px-4 py-3 text-sm;
+  }
+
+  .ui-alert-success {
+    @apply border-plant-200 bg-plant-50 text-plant-800 dark:border-plant-700 dark:bg-plant-900/20 dark:text-plant-100 rounded-xl border px-4 py-3 text-sm;
+  }
+
+  .ui-alert-success-soft {
+    @apply border-plant-200 bg-plant-50 text-plant-900 dark:border-plant-700 dark:bg-plant-900/20 dark:text-plant-100 rounded-2xl border px-4 py-4 text-sm;
+  }
+
+  .ui-auth-alert-error {
+    @apply rounded-2xl border px-4 py-3 text-sm;
+    border-color: color-mix(in oklab, var(--color-danger-200) 18%, transparent);
+    background: color-mix(in oklab, var(--color-danger-900) 26%, transparent);
+    color: color-mix(in oklab, var(--color-danger-100) 96%, transparent);
+  }
+
+  .ui-auth-alert-success {
+    @apply rounded-2xl border px-4 py-4 text-sm;
+    border-color: color-mix(in oklab, var(--color-plant-200) 18%, transparent);
+    background: color-mix(in oklab, var(--color-plant-700) 18%, transparent);
+    color: color-mix(in oklab, var(--color-plant-100) 96%, transparent);
+  }
+
+  .ui-auth-field-error {
+    color: color-mix(in oklab, var(--color-danger-200) 92%, transparent);
+    @apply mt-2 text-sm;
+  }
+
+  .ui-alert-warning {
+    @apply border-soil-300 bg-soil-100 text-soil-500 dark:border-soil-500/50 dark:bg-soil-500/20 dark:text-soil-200 rounded-xl border px-4 py-3 text-sm;
+  }
+
+  .ui-alert-danger-soft {
+    @apply border-danger-200 bg-danger-50 text-danger-700 dark:border-danger-900/50 dark:bg-danger-950/40 dark:text-danger-200 rounded-2xl border p-4 text-sm;
+  }
+
+  .ui-badge-neutral {
+    @apply bg-soil-100 text-soil-500 dark:bg-soil-500/30 dark:text-soil-200 rounded-full px-2 py-0.5 text-xs font-semibold;
+  }
+
+  .ui-badge-success {
+    @apply bg-plant-50 text-plant-700 dark:bg-plant-900/30 dark:text-plant-200 inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold shadow-sm;
+  }
+
+  .ui-auth-shell {
+    @apply relative flex min-h-screen flex-1 items-start justify-center px-4 py-10 sm:items-center sm:px-8 sm:py-16;
+  }
+
+  .ui-auth-card {
+    @apply relative w-full max-w-md rounded-[1.75rem] px-5 pt-14 pb-5 shadow-2xl backdrop-blur-xl sm:px-7 sm:pt-16 sm:pb-7;
+    color: color-mix(in oklab, var(--color-paper-dark) 96%, transparent);
+    border: 1px solid
+      color-mix(in oklab, var(--color-plant-200) 14%, transparent);
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-plant-700) 96%, transparent) 0%,
+      color-mix(in oklab, var(--color-plant-800) 96%, transparent) 100%
+    );
+    box-shadow:
+      0 32px 90px -38px
+        color-mix(in oklab, var(--color-plant-950) 92%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 8%, transparent);
+  }
+
+  .dark .ui-auth-card {
+    border-color: color-mix(in oklab, var(--color-plant-200) 16%, transparent);
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-plant-800) 98%, transparent) 0%,
+      color-mix(in oklab, var(--color-plant-950) 98%, transparent) 100%
+    );
+    box-shadow:
+      0 36px 96px -42px
+        color-mix(in oklab, var(--color-plant-950) 96%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 6%, transparent);
+  }
+
+  .ui-auth-card-wide {
+    max-width: 36rem;
+  }
+
+  .ui-auth-card-compact {
+    max-width: 27rem;
+  }
+
+  .ui-brand-icon {
+    @apply absolute top-0 left-1/2 z-10 inline-flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full;
+    border: 1px solid
+      color-mix(in oklab, var(--color-paper-light) 90%, transparent);
+    background: radial-gradient(
+      circle at 30% 30%,
+      color-mix(in oklab, var(--color-paper-light) 92%, var(--color-paper)) 0%,
+      var(--color-paper-light) 48%,
+      var(--color-paper-dark) 100%
+    );
+    box-shadow:
+      0 14px 30px -18px
+        color-mix(in oklab, var(--color-plant-950) 90%, transparent),
+      0 0 0 10px color-mix(in oklab, var(--color-paper-light) 8%, transparent);
+  }
+
+  .ui-auth-title {
+    @apply mb-2 text-center text-3xl font-bold tracking-tight;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--color-paper-dark);
+    text-shadow: 0 1px 0
+      color-mix(in oklab, var(--color-plant-950) 18%, transparent);
+  }
+
+  .ui-auth-subtitle {
+    @apply text-center text-sm;
+    color: color-mix(in oklab, var(--color-paper-dark) 82%, transparent);
+  }
+
+  .ui-auth-label {
+    @apply mb-2 block text-sm font-medium;
+    color: color-mix(in oklab, var(--color-paper-dark) 92%, transparent);
+  }
+
+  .ui-auth-input {
+    @apply w-full rounded-xl border px-4 py-3 text-sm shadow-inner transition-all outline-none;
+    border-color: color-mix(in oklab, var(--color-plant-200) 12%, transparent);
+    background: color-mix(in oklab, var(--color-plant-950) 82%, transparent);
+    color: color-mix(in oklab, var(--color-paper-dark) 96%, transparent);
+    box-shadow:
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 5%, transparent),
+      0 8px 18px -14px
+        color-mix(in oklab, var(--color-plant-950) 75%, transparent);
+  }
+
+  .ui-auth-input::placeholder {
+    color: color-mix(in oklab, var(--color-paper-dark) 74%, transparent);
+    opacity: 1;
+  }
+
+  .ui-auth-input:focus {
+    border-color: color-mix(in oklab, var(--color-plant-200) 44%, transparent);
+    box-shadow:
+      0 0 0 3px color-mix(in oklab, var(--color-plant-300) 24%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 6%, transparent);
+  }
+
+  .ui-auth-link {
+    @apply text-sm underline-offset-4 transition-colors hover:underline;
+    color: color-mix(in oklab, var(--color-paper-dark) 90%, transparent);
+  }
+
+  .ui-auth-link:hover {
+    color: var(--color-plant-50);
+  }
+
+  .ui-auth-action {
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200;
+    border: 1px solid
+      color-mix(in oklab, var(--color-plant-200) 18%, transparent);
+    background: color-mix(in oklab, var(--color-paper-light) 10%, transparent);
+    color: color-mix(in oklab, var(--color-paper-dark) 96%, transparent);
+    box-shadow: inset 0 1px 0
+      color-mix(in oklab, var(--color-paper-light) 8%, transparent);
+  }
+
+  .ui-auth-action:hover {
+    background: color-mix(in oklab, var(--color-paper-dark) 18%, transparent);
+    color: var(--color-plant-50);
+  }
+
+  .ui-auth-action:focus-visible {
+    outline: 2px solid
+      color-mix(in oklab, var(--color-paper-dark) 28%, transparent);
+    outline-offset: 2px;
+  }
+
+  .ui-auth-panel {
+    @apply rounded-2xl border px-4 py-4 text-sm;
+    border-color: color-mix(in oklab, var(--color-plant-200) 15%, transparent);
+    background: color-mix(in oklab, var(--color-paper-light) 6%, transparent);
+    color: color-mix(in oklab, var(--color-paper-dark) 90%, transparent);
+  }
+
+  .ui-modal-panel {
+    @apply w-full transform-gpu overflow-visible rounded-3xl border shadow-2xl will-change-transform;
+    background: color-mix(
+      in oklab,
+      var(--color-paper-light) 82%,
+      var(--color-paper-dark)
+    );
+    backdrop-filter: blur(14px);
+    border-color: color-mix(
+      in oklab,
+      var(--color-soil-200) 70%,
+      var(--color-paper-light)
+    );
+    box-shadow:
+      0 24px 60px -32px
+        color-mix(in oklab, var(--color-plant-700) 22%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 58%, transparent);
+  }
+
+  .dark .ui-modal-panel {
+    background: color-mix(
+      in oklab,
+      var(--color-paper) 84%,
+      var(--color-plant-950)
+    );
+    border-color: color-mix(
+      in oklab,
+      var(--color-plant-700) 54%,
+      var(--color-paper-light)
+    );
+    box-shadow:
+      0 24px 60px -30px
+        color-mix(in oklab, var(--color-plant-950) 45%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 5%, transparent);
+  }
+
+  .ui-modal-header {
+    @apply mb-6 flex items-start justify-between gap-4;
+  }
+
+  .ui-modal-title {
+    @apply text-plant-900 dark:text-plant-50 text-xl font-semibold;
+  }
+
+  .ui-modal-title-lg {
+    @apply text-plant-900 dark:text-plant-50 text-2xl font-bold;
+  }
+
+  .ui-modal-subtitle {
+    @apply text-soil-600 dark:text-soil-300 mt-1 text-sm;
+  }
+
+  .ui-modal-close {
+    @apply text-soil-600 hover:bg-soil-100 hover:text-soil-900 dark:text-soil-300 dark:hover:bg-plant-700 dark:hover:text-plant-50 rounded-xl px-3 py-2 text-sm font-semibold transition-colors;
   }
 }
