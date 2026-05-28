@@ -106,7 +106,7 @@ export async function sendEmail(
 const interpolate = (template: string, vars: Record<string, string>) =>
   template.replace(/{{\s*(\w+)\s*}}/g, (_, key: string) => vars[key] ?? '')
 
-export function getEmailHtml(props: SendEmailProps): string {
+export async function getEmailHtml(props: SendEmailProps): Promise<string> {
   switch (props.type) {
     case 'verification': {
       try {
@@ -117,7 +117,9 @@ export function getEmailHtml(props: SendEmailProps): string {
           baseLink,
           cid: emailLogoContentId,
         })
-        return mjml2html(mjmlString).html
+
+        const parsed = await mjml2html(mjmlString)
+        return parsed.html
       } catch (error) {
         console.error('Error generating verification email HTML', { error })
         throw error
@@ -132,7 +134,9 @@ export function getEmailHtml(props: SendEmailProps): string {
           baseLink,
           cid: emailLogoContentId,
         })
-        return mjml2html(mjmlString).html
+
+        const parsed = await mjml2html(mjmlString)
+        return parsed.html
       } catch (error) {
         console.error('Error generating password reset email HTML', { error })
         throw error
@@ -147,7 +151,9 @@ export function getEmailHtml(props: SendEmailProps): string {
           baseLink,
           cid: emailLogoContentId,
         })
-        return mjml2html(mjmlString).html
+
+        const parsed = await mjml2html(mjmlString)
+        return parsed.html
       } catch (error) {
         console.error('Error generating MFA OTP email HTML', { error })
         throw error
