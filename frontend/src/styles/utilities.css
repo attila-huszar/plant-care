@@ -1,40 +1,4 @@
 @layer utilities {
-  /* ------------------------------------------------ */
-  /* WATERCOLOUR UI EFFECTS                           */
-  /* ------------------------------------------------ */
-
-  /* subtle lift for cards and buttons */
-
-  .soft-hover {
-    transition:
-      transform 0.15s ease,
-      box-shadow 0.15s ease;
-  }
-
-  .soft-hover:hover {
-    transform: translateY(-1px) scale(1.02);
-  }
-
-  /* watercolor soft shadow */
-
-  .shadow-watercolor {
-    box-shadow:
-      0 2px 6px rgba(0, 0, 0, 0.08),
-      0 8px 20px rgba(0, 0, 0, 0.05);
-  }
-
-  /* slightly irregular rounded look */
-
-  .rounded-organic {
-    border-radius: 18px;
-  }
-
-  /* ------------------------------------------------ */
-  /* BACKGROUNDS                                      */
-  /* ------------------------------------------------ */
-
-  /* watercolor paper style */
-
   .paper-bg {
     background-color: var(--color-paper-light);
   }
@@ -43,80 +7,120 @@
     background-color: var(--color-paper);
   }
 
-  /* soft gradient background */
-
   .gradient-plant {
-    background: linear-gradient(
-      135deg,
-      var(--color-plant-100),
-      var(--color-water-100)
-    );
+    background:
+      radial-gradient(
+        circle at 50% 10%,
+        color-mix(in oklab, var(--color-plant-400) 14%, transparent) 0%,
+        color-mix(in oklab, var(--color-plant-400) 6%, transparent) 20%,
+        transparent 42%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(
+            in oklab,
+            var(--color-plant-900) 82%,
+            var(--color-paper-light)
+          )
+          0%,
+        color-mix(
+            in oklab,
+            var(--color-plant-700) 30%,
+            var(--color-paper-light)
+          )
+          44%,
+        color-mix(in oklab, var(--color-soil-200) 74%, var(--color-paper-light))
+          100%
+      );
   }
 
   .dark .gradient-plant {
-    background: linear-gradient(135deg, #24322b, #1c2621);
+    background:
+      radial-gradient(
+        circle at 50% 10%,
+        color-mix(in oklab, var(--color-plant-400) 10%, transparent) 0%,
+        color-mix(in oklab, var(--color-plant-400) 4%, transparent) 18%,
+        transparent 38%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--color-plant-900) 92%, var(--color-plant-950))
+          0%,
+        color-mix(in oklab, var(--color-plant-800) 86%, var(--color-plant-950))
+          52%,
+        color-mix(in oklab, var(--color-soil-700) 72%, var(--color-plant-950))
+          100%
+      );
   }
-
-  /* ------------------------------------------------ */
-  /* ANIMATION UTILITIES                              */
-  /* ------------------------------------------------ */
-
-  .fade-in {
-    animation: fadeIn 0.3s ease;
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* droplet animation helper */
-
-  .animate-drop {
-    animation: drop 3s infinite ease-in-out;
-  }
-
-  @keyframes drop {
-    0% {
-      transform: translateY(0);
-      opacity: 0;
-    }
-    20% {
-      opacity: 1;
-    }
-    60% {
-      transform: translateY(16px);
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-
-  /* ------------------------------------------------ */
-  /* GLASS / WATERCOLOR PANEL                         */
-  /* ------------------------------------------------ */
 
   .glass-card {
-    background: rgba(255, 255, 255, 0.55);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    background: color-mix(
+      in oklab,
+      var(--color-paper-light) 82%,
+      var(--color-paper-dark)
+    );
+    backdrop-filter: blur(14px);
+    border: 1px solid
+      color-mix(in oklab, var(--color-soil-200) 70%, var(--color-paper-light));
     border-radius: 20px;
+    box-shadow:
+      0 24px 60px -32px
+        color-mix(in oklab, var(--color-plant-700) 22%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 58%, transparent);
   }
 
   .dark .glass-card {
-    background: rgba(36, 50, 43, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(
+      in oklab,
+      var(--color-paper) 84%,
+      var(--color-plant-950)
+    );
+    border: 1px solid
+      color-mix(in oklab, var(--color-plant-700) 54%, var(--color-paper-light));
+    box-shadow:
+      0 24px 60px -30px
+        color-mix(in oklab, var(--color-plant-950) 45%, transparent),
+      inset 0 1px 0
+        color-mix(in oklab, var(--color-paper-light) 5%, transparent);
   }
 
-  /* ------------------------------------------------ */
-  /* WATERCOLOR PAPER TEXTURE                         */
-  /* ------------------------------------------------ */
+  .auth-aurora {
+    background:
+      radial-gradient(
+        circle at 50% 12%,
+        color-mix(in oklab, var(--color-plant-400) 16%, transparent) 0%,
+        color-mix(in oklab, var(--color-plant-400) 8%, transparent) 16%,
+        transparent 40%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--color-plant-900) 88%, var(--color-plant-950))
+          0%,
+        color-mix(in oklab, var(--color-plant-700) 74%, var(--color-soil-500))
+          58%,
+        color-mix(in oklab, var(--color-soil-300) 82%, var(--color-paper-light))
+          100%
+      );
+  }
+
+  .dark .auth-aurora {
+    background:
+      radial-gradient(
+        circle at 50% 12%,
+        color-mix(in oklab, var(--color-plant-400) 12%, transparent) 0%,
+        color-mix(in oklab, var(--color-plant-400) 6%, transparent) 16%,
+        transparent 40%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--color-plant-900) 92%, var(--color-plant-950))
+          0%,
+        color-mix(in oklab, var(--color-plant-800) 88%, var(--color-plant-950))
+          55%,
+        color-mix(in oklab, var(--color-soil-500) 60%, var(--color-paper)) 100%
+      );
+  }
 
   .paper-texture {
     position: relative;
@@ -126,35 +130,33 @@
     content: '';
     position: absolute;
     inset: 0;
-
-    background-image: radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px);
-
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-soil-900) 6%, transparent) 1px,
+      transparent 1px
+    );
     background-size: 6px 6px;
     pointer-events: none;
-    opacity: 0.6;
+    opacity: 0.5;
   }
 
   .dark .paper-texture::before {
-    opacity: 0.15;
+    opacity: 0.12;
   }
 
-  /* ------------------------------------------------ */
-  /* ORGANIC BORDER (HAND-DRAWN FEEL)                 */
-  /* ------------------------------------------------ */
-
-  .border-organic {
-    border-radius: 22px 18px 20px 24px;
+  .auth-vignette {
+    position: relative;
+    overflow: hidden;
   }
 
-  /* ------------------------------------------------ */
-  /* WATERCOLOR BUTTON PRESS                          */
-  /* ------------------------------------------------ */
-
-  .press-soft {
-    transition: transform 0.08s ease;
-  }
-
-  .press-soft:active {
-    transform: scale(0.97);
+  .auth-vignette::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at center,
+      transparent 30%,
+      color-mix(in oklab, var(--color-plant-950) 16%, transparent) 100%
+    );
+    pointer-events: none;
   }
 }

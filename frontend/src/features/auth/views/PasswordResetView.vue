@@ -118,43 +118,25 @@
 </script>
 
 <template>
-  <div class="flex flex-1 items-center justify-center p-6">
-    <div
-      class="w-full max-w-md rounded-3xl border border-white/40 bg-white/60 p-8 shadow-2xl backdrop-blur-xl sm:p-12 dark:border-slate-700/50 dark:bg-slate-900/60"
-    >
-      <div class="mb-8 text-center">
-        <span
-          class="mx-auto mb-6 inline-flex h-20 w-20 text-emerald-400/60 filter-[drop-shadow(0_0_0px_currentColor)] transition-[filter] duration-300 hover:filter-[drop-shadow(0_0_24px_currentColor)]"
-        >
-          <PlantIcon class="size-20" aria-hidden="true" />
-        </span>
-        <h1
-          class="mb-2 text-3xl font-bold tracking-tight text-emerald-900 dark:text-slate-100"
-        >
-          Reset Password
-        </h1>
-        <p class="text-emerald-700/70 dark:text-slate-300">
-          Choose a new password
-        </p>
+  <div class="ui-auth-shell auth-aurora auth-vignette">
+    <div class="ui-auth-card ui-auth-card-compact">
+      <span class="ui-brand-icon">
+        <PlantIcon class="size-14" aria-hidden="true" />
+      </span>
+
+      <div class="mb-7 text-center sm:mb-8">
+        <h1 class="ui-auth-title">Reset Password</h1>
+        <p class="ui-auth-subtitle">Choose a new password</p>
       </div>
 
-      <div
-        v-if="tokenStatus === 'checking'"
-        class="rounded-2xl border border-slate-200 bg-white/60 px-4 py-4 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-950/30 dark:text-slate-200"
-      >
+      <div v-if="tokenStatus === 'checking'" class="ui-auth-panel">
         Validating reset link...
       </div>
 
-      <div
-        v-else-if="successMessage"
-        class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-4 text-sm text-emerald-900 dark:border-emerald-900/30 dark:bg-emerald-950/20 dark:text-emerald-100"
-      >
+      <div v-else-if="successMessage" class="ui-auth-alert-success">
         {{ successMessage }}
         <div class="mt-4">
-          <RouterLink
-            to="/login"
-            class="inline-flex rounded-xl bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-500"
-          >
+          <RouterLink to="/login" class="ui-auth-action inline-flex">
             Sign in
           </RouterLink>
         </div>
@@ -162,33 +144,23 @@
 
       <div
         v-else-if="tokenStatus === 'invalid'"
-        class="rounded-2xl border border-red-200 bg-red-50 px-4 py-4 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-200"
+        class="ui-auth-alert-error py-4"
       >
         {{ apiError }}
         <div class="mt-4">
-          <RouterLink
-            to="/forgot-password"
-            class="inline-flex rounded-xl bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-500"
-          >
+          <RouterLink to="/forgot-password" class="ui-auth-action inline-flex">
             Request a new link
           </RouterLink>
         </div>
       </div>
 
-      <form v-else @submit.prevent="onSubmit" class="space-y-6">
-        <p
-          v-if="apiError"
-          class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-200"
-        >
+      <form v-else @submit.prevent="onSubmit" class="space-y-5 sm:space-y-6">
+        <p v-if="apiError" class="ui-auth-alert-error">
           {{ apiError }}
         </p>
 
         <div>
-          <label
-            for="password"
-            class="mb-2 block text-sm font-medium text-emerald-900 dark:text-slate-200"
-            >New password</label
-          >
+          <label for="password" class="ui-auth-label">New password</label>
           <input
             v-model="password"
             v-bind="passwordAttrs"
@@ -196,22 +168,17 @@
             type="password"
             required
             placeholder="At least 6 chars, letters + numbers"
-            class="w-full rounded-xl border border-emerald-100 bg-white/50 px-4 py-3 text-emerald-900 placeholder-emerald-300 shadow-sm transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950/40 dark:text-slate-100 dark:placeholder-slate-500"
+            class="ui-auth-input"
           />
-          <p
-            v-if="showPasswordError"
-            class="mt-2 text-sm text-red-700 dark:text-red-200"
-          >
+          <p v-if="showPasswordError" class="ui-auth-field-error">
             {{ errors.password }}
           </p>
         </div>
 
         <div>
-          <label
-            for="confirmPassword"
-            class="mb-2 block text-sm font-medium text-emerald-900 dark:text-slate-200"
-            >Confirm password</label
-          >
+          <label for="confirmPassword" class="ui-auth-label">
+            Confirm password
+          </label>
           <input
             v-model="confirmPassword"
             v-bind="confirmPasswordAttrs"
@@ -219,12 +186,9 @@
             type="password"
             required
             placeholder="Re-enter your new password"
-            class="w-full rounded-xl border border-emerald-100 bg-white/50 px-4 py-3 text-emerald-900 placeholder-emerald-300 shadow-sm transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950/40 dark:text-slate-100 dark:placeholder-slate-500"
+            class="ui-auth-input"
           />
-          <p
-            v-if="showConfirmPasswordError"
-            class="mt-2 text-sm text-red-700 dark:text-red-200"
-          >
+          <p v-if="showConfirmPasswordError" class="ui-auth-field-error">
             {{ errors.confirmPassword }}
           </p>
         </div>
@@ -232,16 +196,13 @@
         <button
           type="submit"
           :disabled="isSubmitting"
-          class="flex w-full justify-center rounded-xl border border-transparent bg-emerald-600 px-4 py-3.5 text-sm font-medium text-white shadow-md transition-colors duration-200 hover:bg-emerald-500 focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:outline-none active:scale-95"
+          class="ui-btn-elevated flex w-full justify-center py-3.5 text-sm"
         >
           {{ isSubmitting ? 'Saving...' : 'Set new password' }}
         </button>
 
         <div class="text-center text-sm">
-          <RouterLink
-            to="/login"
-            class="font-medium text-emerald-700 hover:text-emerald-900 dark:text-slate-200 dark:hover:text-white"
-          >
+          <RouterLink to="/login" class="ui-auth-link font-medium">
             Back to login
           </RouterLink>
         </div>

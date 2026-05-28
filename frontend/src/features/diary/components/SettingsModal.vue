@@ -266,7 +266,7 @@
         leave-to="opacity-0"
       >
         <div
-          class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+          class="bg-plant-900/40 fixed inset-0 backdrop-blur-sm"
           aria-hidden="true"
         />
       </TransitionChild>
@@ -281,24 +281,18 @@
           leave-from="opacity-100"
           leave-to="opacity-0"
         >
-          <DialogPanel
-            class="w-full max-w-lg transform-gpu overflow-visible rounded-3xl border border-white/20 bg-white shadow-2xl will-change-transform dark:border-slate-800 dark:bg-slate-900"
-          >
+          <DialogPanel class="ui-modal-panel max-w-lg">
             <div class="px-6 py-6 sm:p-8">
-              <div class="mb-6 flex items-start justify-between gap-4">
+              <div class="ui-modal-header">
                 <div>
-                  <DialogTitle
-                    class="text-xl font-semibold text-emerald-900 dark:text-slate-100"
-                  >
-                    Settings
-                  </DialogTitle>
-                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                  <DialogTitle class="ui-modal-title"> Settings </DialogTitle>
+                  <p class="ui-modal-subtitle">
                     Manage account security and diary preferences.
                   </p>
                 </div>
                 <button
                   type="button"
-                  class="rounded-xl px-3 py-2 text-sm font-semibold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
+                  class="ui-modal-close"
                   @click="handleClose"
                   aria-label="Close"
                   title="Close"
@@ -307,37 +301,29 @@
                 </button>
               </div>
 
-              <p
-                v-if="apiError"
-                class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-200"
-              >
+              <p v-if="apiError" class="ui-alert-error mb-4">
                 {{ apiError }}
               </p>
-              <p
-                v-if="apiSuccess"
-                class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200"
-              >
+              <p v-if="apiSuccess" class="ui-alert-success mb-4">
                 {{ apiSuccess }}
               </p>
 
-              <div
-                class="rounded-2xl border border-slate-200 bg-white/60 p-5 dark:border-slate-800 dark:bg-slate-950/30"
-              >
+              <div class="ui-card-muted">
                 <div class="flex items-center justify-between gap-4">
                   <div class="min-w-0">
                     <p
-                      class="flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100"
+                      class="text-plant-900 dark:text-plant-50 flex flex-wrap items-center gap-2 text-sm font-semibold"
                     >
                       <span>Email-based MFA</span>
                       <span
                         v-if="userStore.profile?.email"
-                        class="max-w-full rounded-lg bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 shadow-sm dark:bg-slate-800/60 dark:text-slate-200"
+                        class="bg-soil-100 text-soil-700 dark:bg-plant-700/60 dark:text-plant-100 max-w-full rounded-lg px-2 py-1 text-xs font-medium shadow-sm"
                         :title="userStore.profile.email"
                       >
                         {{ userStore.profile.email }}
                       </span>
                     </p>
-                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                    <p class="text-soil-600 dark:text-soil-300 mt-1 text-sm">
                       Receive a 6-digit code by email on login.
                     </p>
                   </div>
@@ -346,11 +332,11 @@
                     :model-value="draftEnabled"
                     :disabled="isSaving || !userStore.profile"
                     @update:model-value="setMfaEnabled"
-                    class="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:outline-none disabled:opacity-60 dark:focus:ring-offset-slate-950"
+                    class="focus:ring-plant-500 dark:focus:ring-offset-plant-900 relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:opacity-60"
                     :class="
                       draftEnabled
-                        ? 'bg-emerald-600'
-                        : 'bg-slate-200 dark:bg-slate-700'
+                        ? 'bg-plant-600'
+                        : 'bg-soil-200 dark:bg-plant-700'
                     "
                   >
                     <span class="sr-only">Toggle MFA</span>
@@ -362,17 +348,15 @@
                 </div>
               </div>
 
-              <div
-                class="mt-5 rounded-2xl border border-slate-200 bg-white/60 p-5 dark:border-slate-800 dark:bg-slate-950/30"
-              >
+              <div class="ui-card-muted mt-5">
                 <div class="flex items-center justify-between gap-4">
                   <div class="min-w-0">
                     <p
-                      class="text-sm font-semibold text-slate-900 dark:text-slate-100"
+                      class="text-plant-900 dark:text-plant-50 text-sm font-semibold"
                     >
                       Show history card
                     </p>
-                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                    <p class="text-soil-600 dark:text-soil-300 mt-1 text-sm">
                       Show or hide the History card in Activity.
                     </p>
                   </div>
@@ -380,11 +364,11 @@
                   <Switch
                     :model-value="props.showHistoryCard"
                     @update:model-value="setShowHistoryCard"
-                    class="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:outline-none dark:focus:ring-offset-slate-950"
+                    class="focus:ring-plant-500 dark:focus:ring-offset-plant-900 relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition focus:ring-2 focus:ring-offset-2 focus:outline-none"
                     :class="
                       props.showHistoryCard
-                        ? 'bg-emerald-600'
-                        : 'bg-slate-200 dark:bg-slate-700'
+                        ? 'bg-plant-600'
+                        : 'bg-soil-200 dark:bg-plant-700'
                     "
                   >
                     <span class="sr-only">Toggle history card visibility</span>
@@ -400,17 +384,15 @@
                 </div>
               </div>
 
-              <div
-                class="mt-5 rounded-2xl border border-slate-200 bg-white/60 p-5 dark:border-slate-800 dark:bg-slate-950/30"
-              >
+              <div class="ui-card-muted mt-5">
                 <div class="mb-4 flex items-start justify-between gap-4">
                   <div class="min-w-0">
                     <p
-                      class="text-sm font-semibold text-slate-900 dark:text-slate-100"
+                      class="text-plant-900 dark:text-plant-50 text-sm font-semibold"
                     >
                       Custom care actions
                     </p>
-                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                    <p class="text-soil-600 dark:text-soil-300 mt-1 text-sm">
                       Add, rename, or remove your personal care actions.
                     </p>
                   </div>
@@ -423,9 +405,11 @@
                       type="text"
                       autocomplete="off"
                       placeholder="New care action name"
-                      class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 ring-emerald-500/30 outline-none focus:ring-4 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-100"
+                      class="ui-input-compact text-plant-900 ring-plant-500/30 outline-none focus:ring-4"
                       :class="
-                        createInvalid ? 'border-rose-300 ring-rose-500/30' : ''
+                        createInvalid
+                          ? 'border-danger-300 ring-danger-500/30'
+                          : ''
                       "
                       :disabled="
                         !userStore.profile || userStore.customEventsLoading
@@ -434,7 +418,7 @@
                     />
                     <button
                       type="button"
-                      class="shrink-0 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
+                      class="ui-btn-elevated-sm shrink-0"
                       :disabled="
                         !userStore.profile ||
                         userStore.customEventsLoading ||
@@ -456,7 +440,7 @@
 
                   <div
                     v-if="customEvents.length === 0"
-                    class="rounded-xl border border-dashed border-slate-200 px-4 py-3 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400"
+                    class="border-soil-200 text-soil-500 dark:border-plant-700 dark:text-soil-400 rounded-xl border border-dashed px-4 py-3 text-sm"
                   >
                     No custom care actions yet.
                   </div>
@@ -465,7 +449,7 @@
                     <li
                       v-for="evt in customEvents"
                       :key="evt.id"
-                      class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-950/30"
+                      class="border-soil-200 bg-paper-light dark:border-plant-700 dark:bg-plant-900/30 flex items-center justify-between gap-3 rounded-xl border px-3 py-2"
                     >
                       <div class="min-w-0 flex-1">
                         <div
@@ -476,10 +460,10 @@
                             v-model="editingCustomEventName"
                             type="text"
                             autocomplete="off"
-                            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 ring-emerald-500/30 outline-none focus:ring-4 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-100"
+                            class="ui-input-compact text-plant-900 ring-plant-500/30 rounded-lg outline-none focus:ring-4"
                             :class="
                               renameInvalid
-                                ? 'border-rose-300 ring-rose-500/30'
+                                ? 'border-danger-300 ring-danger-500/30'
                                 : ''
                             "
                             :disabled="userStore.customEventsLoading"
@@ -488,7 +472,7 @@
                           />
                           <button
                             type="button"
-                            class="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
+                            class="ui-btn-elevated-sm rounded-lg px-3"
                             :disabled="
                               userStore.customEventsLoading ||
                               !editingCustomEventName.trim() ||
@@ -507,7 +491,7 @@
                           </button>
                           <button
                             type="button"
-                            class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-60 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                            class="text-soil-600 hover:bg-soil-100 hover:text-soil-900 dark:text-soil-300 dark:hover:bg-plant-700 dark:hover:text-plant-50 rounded-lg px-3 py-2 text-sm font-semibold transition-colors disabled:opacity-60"
                             :disabled="userStore.customEventsLoading"
                             @click="cancelRename"
                           >
@@ -517,13 +501,13 @@
 
                         <div v-else class="flex items-center gap-2">
                           <p
-                            class="truncate text-sm font-medium text-slate-900 dark:text-slate-100"
+                            class="text-plant-900 dark:text-plant-50 truncate text-sm font-medium"
                           >
                             {{ evt.name }}
                           </p>
                           <span
                             v-if="(customEventUsageById.get(evt.id) ?? 0) > 0"
-                            class="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                            class="ui-badge-neutral shrink-0"
                             :title="`Used ${customEventUsageById.get(evt.id)} times`"
                           >
                             In use
@@ -537,7 +521,7 @@
                       >
                         <button
                           type="button"
-                          class="inline-flex size-9.5 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-700 active:scale-95 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                          class="ui-btn-icon size-9.5"
                           :disabled="userStore.customEventsLoading"
                           @click="startRename(evt.id, evt.name)"
                           title="Rename"
@@ -555,7 +539,7 @@
                           >
                             <button
                               type="button"
-                              class="inline-flex size-9.5 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:bg-rose-50 hover:text-rose-600 active:scale-95 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300 dark:hover:bg-rose-950/20 dark:hover:text-rose-200"
+                              class="ui-btn-icon-danger size-9.5"
                               :disabled="
                                 userStore.customEventsLoading ||
                                 !canRemoveCustomEvent(evt.id)
@@ -582,15 +566,15 @@
                               leave-to="opacity-0 scale-95"
                             >
                               <PopoverPanel
-                                class="absolute right-0 bottom-full z-20 mb-1 w-72 origin-bottom-right rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-xl focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+                                class="border-soil-200 bg-paper-light text-plant-700 dark:border-plant-700 dark:bg-plant-800 dark:text-plant-200 absolute right-0 bottom-full z-20 mb-1 w-72 origin-bottom-right rounded-2xl border p-4 text-sm shadow-xl focus:outline-none"
                               >
                                 <p
-                                  class="font-semibold text-slate-900 dark:text-slate-100"
+                                  class="text-plant-900 dark:text-plant-50 font-semibold"
                                 >
                                   Remove custom care action?
                                 </p>
                                 <p
-                                  class="mt-1 text-slate-600 dark:text-slate-300"
+                                  class="text-soil-600 dark:text-soil-300 mt-1"
                                 >
                                   This will permanently remove
                                   <span class="font-medium">{{ evt.name }}</span
@@ -602,14 +586,14 @@
                                 >
                                   <button
                                     type="button"
-                                    class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                                    class="ui-btn-secondary-sm"
                                     @click="close()"
                                   >
                                     Cancel
                                   </button>
                                   <button
                                     type="button"
-                                    class="rounded-xl bg-rose-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-500 disabled:opacity-60"
+                                    class="ui-btn-danger-sm"
                                     :disabled="
                                       userStore.customEventsLoading ||
                                       !canRemoveCustomEvent(evt.id)
@@ -631,7 +615,7 @@
 
                   <p
                     v-if="userStore.customEventsError"
-                    class="text-sm text-red-600 dark:text-red-300"
+                    class="text-danger-600 dark:text-danger-300 text-sm"
                   >
                     {{ userStore.customEventsError }}
                   </p>

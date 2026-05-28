@@ -88,9 +88,7 @@
 </script>
 
 <template>
-  <div
-    class="flex min-h-screen flex-1 flex-col bg-slate-50/50 dark:bg-slate-950"
-  >
+  <div class="gradient-plant paper-texture flex min-h-screen flex-1 flex-col">
     <DashboardHeader
       v-model:is-dark="isDark"
       :user-label="userLabel"

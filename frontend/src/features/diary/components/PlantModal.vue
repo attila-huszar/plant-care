@@ -387,7 +387,7 @@
         leave-to="opacity-0"
       >
         <div
-          class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+          class="bg-plant-900/40 fixed inset-0 backdrop-blur-sm"
           aria-hidden="true"
         />
       </TransitionChild>
@@ -403,15 +403,11 @@
             leave-from="opacity-100"
             leave-to="opacity-0"
           >
-            <DialogPanel
-              class="w-full max-w-3xl transform-gpu overflow-visible rounded-3xl border border-white/20 bg-white shadow-2xl will-change-transform dark:border-slate-800 dark:bg-slate-900"
-            >
+            <DialogPanel class="ui-modal-panel max-w-3xl">
               <div class="p-4 sm:p-8">
-                <div class="mb-6 flex items-center justify-between">
+                <div class="ui-modal-header items-center">
                   <div>
-                    <DialogTitle
-                      class="text-2xl font-bold text-slate-800 dark:text-slate-100"
-                    >
+                    <DialogTitle class="ui-modal-title-lg">
                       <div class="flex items-center gap-3">
                         <template v-if="isAddMode">Add Plant</template>
                         <template v-else-if="plant">
@@ -421,7 +417,7 @@
                               v-model="draftName"
                               type="text"
                               maxlength="60"
-                              class="w-64 max-w-[70vw] rounded-xl border border-slate-200 bg-white px-3 py-2 text-base font-semibold text-slate-800 shadow-sm transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-100"
+                              class="ui-input-compact w-64 max-w-[70vw] text-base font-semibold"
                             />
                           </template>
                           <template v-else>
@@ -430,7 +426,7 @@
 
                           <button
                             type="button"
-                            class="inline-flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-700 active:scale-95 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                            class="ui-btn-icon"
                             @click="toggleNameEdit"
                             :title="
                               isNameEditing
@@ -460,17 +456,14 @@
                         <template v-else>Edit Plant</template>
                       </div>
                     </DialogTitle>
-                    <p
-                      v-if="isAddMode"
-                      class="mt-1 text-sm text-slate-500 dark:text-slate-400"
-                    >
+                    <p v-if="isAddMode" class="ui-modal-subtitle">
                       Set up your plant and add care reminders if you want.
                     </p>
                   </div>
                   <button
                     type="button"
                     @click="handleClose"
-                    class="rounded-xl px-3 py-2 text-sm font-semibold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
+                    class="ui-modal-close"
                     aria-label="Close modal"
                     title="Close"
                   >
@@ -480,9 +473,9 @@
 
                 <div
                   v-if="!isAddMode && !plant"
-                  class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800"
+                  class="border-soil-200 dark:border-plant-700 rounded-2xl border p-4"
                 >
-                  <p class="text-sm text-slate-600 dark:text-slate-300">
+                  <p class="text-soil-600 dark:text-soil-300 text-sm">
                     No plant selected.
                   </p>
                 </div>
@@ -492,10 +485,7 @@
                   @submit.prevent="save"
                   class="space-y-5"
                 >
-                  <div
-                    v-if="saveError"
-                    class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-200"
-                  >
+                  <div v-if="saveError" class="ui-alert-danger-soft">
                     {{ saveError }}
                   </div>
 
@@ -503,8 +493,9 @@
                     <div>
                       <label
                         for="plantName"
-                        class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200"
-                        >Plant name <span class="text-rose-500">*</span></label
+                        class="text-plant-700 dark:text-plant-200 mb-1.5 block text-sm font-medium"
+                        >Plant name
+                        <span class="text-danger-500">*</span></label
                       >
                       <input
                         id="plantName"
@@ -512,7 +503,7 @@
                         type="text"
                         required
                         placeholder="e.g. Barnaby"
-                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 transition-all hover:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-100 dark:placeholder-slate-500 dark:hover:bg-slate-950/60"
+                        class="ui-input-soft"
                       />
                     </div>
                   </div>
@@ -529,14 +520,11 @@
                     <button
                       type="button"
                       @click="handleClose"
-                      class="flex-1 rounded-xl border border-slate-200 px-4 py-3 font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                      class="ui-btn-secondary flex-1"
                     >
                       Cancel
                     </button>
-                    <button
-                      type="submit"
-                      class="flex-1 rounded-xl bg-emerald-600 px-4 py-3 font-medium text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-emerald-500 active:scale-95"
-                    >
+                    <button type="submit" class="ui-btn-primary flex-1">
                       {{ isAddMode ? 'Add Plant' : 'Save' }}
                     </button>
                   </div>
@@ -550,16 +538,16 @@
                   class="space-y-5"
                 >
                   <TabList
-                    class="flex items-center gap-6 border-b border-slate-200 dark:border-slate-800"
+                    class="border-soil-200 dark:border-plant-700 flex items-center gap-6 border-b"
                   >
                     <Tab v-slot="{ selected }" as="template">
                       <button
                         type="button"
-                        class="-mb-px border-b-2 px-1 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        class="focus-visible:ring-plant-500 -mb-px border-b-2 px-1 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2"
                         :class="
                           selected
-                            ? 'border-emerald-600 text-emerald-700 dark:text-emerald-300'
-                            : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                            ? 'border-plant-600 text-plant-700 dark:text-plant-300'
+                            : 'text-soil-600 hover:text-soil-900 dark:text-soil-300 dark:hover:text-plant-50 border-transparent'
                         "
                       >
                         Care plan
@@ -569,11 +557,11 @@
                     <Tab v-slot="{ selected }" as="template">
                       <button
                         type="button"
-                        class="-mb-px border-b-2 px-1 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        class="focus-visible:ring-plant-500 -mb-px border-b-2 px-1 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2"
                         :class="
                           selected
-                            ? 'border-emerald-600 text-emerald-700 dark:text-emerald-300'
-                            : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                            ? 'border-plant-600 text-plant-700 dark:text-plant-300'
+                            : 'text-soil-600 hover:text-soil-900 dark:text-soil-300 dark:hover:text-plant-50 border-transparent'
                         "
                       >
                         History
@@ -592,10 +580,7 @@
                           :set-row-type="setRowType"
                         />
 
-                        <div
-                          v-if="saveError"
-                          class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-200"
-                        >
+                        <div v-if="saveError" class="ui-alert-danger-soft">
                           {{ saveError }}
                         </div>
 
@@ -603,14 +588,11 @@
                           <button
                             type="button"
                             @click="handleClose"
-                            class="flex-1 rounded-xl border border-slate-200 px-4 py-3 font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                            class="ui-btn-secondary flex-1"
                           >
                             Cancel
                           </button>
-                          <button
-                            type="submit"
-                            class="flex-1 rounded-xl bg-emerald-600 px-4 py-3 font-medium text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-emerald-500 active:scale-95"
-                          >
+                          <button type="submit" class="ui-btn-primary flex-1">
                             Save
                           </button>
                         </div>
@@ -621,7 +603,7 @@
                       <div class="space-y-4">
                         <div
                           v-if="sortedHistory.length === 0"
-                          class="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600 dark:bg-slate-950/30 dark:text-slate-300"
+                          class="ui-card-muted bg-paper text-soil-600 dark:bg-plant-900/30 dark:text-soil-300 p-4 text-sm"
                         >
                           No care entries yet.
                         </div>
@@ -633,10 +615,10 @@
                           <div
                             v-for="event in sortedHistory"
                             :key="event.id"
-                            class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-950/30"
+                            class="ui-card dark:bg-plant-900/30 flex items-start gap-4 p-4"
                           >
                             <div
-                              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-xl shadow-sm dark:border-slate-800 dark:bg-slate-950/60"
+                              class="border-soil-200 bg-soil-100 dark:border-plant-700 dark:bg-plant-700/30 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-xl shadow-sm"
                             >
                               {{ getEventIcon(event.actionId) }}
                             </div>
@@ -646,7 +628,7 @@
                                 class="flex items-start justify-between gap-3"
                               >
                                 <p
-                                  class="text-sm font-semibold text-slate-900 dark:text-slate-100"
+                                  class="text-plant-900 dark:text-plant-50 text-sm font-semibold"
                                 >
                                   {{
                                     getEventLabel(
@@ -656,7 +638,7 @@
                                   }}
                                 </p>
                                 <p
-                                  class="shrink-0 text-xs text-slate-400 dark:text-slate-500"
+                                  class="text-soil-500 dark:text-soil-500 shrink-0 text-xs"
                                 >
                                   {{ formatRelativeDay(event.date) }}
                                 </p>
@@ -664,7 +646,7 @@
 
                               <p
                                 v-if="event.notes"
-                                class="mt-1 text-sm text-slate-600 dark:text-slate-300"
+                                class="text-soil-600 dark:text-soil-300 mt-1 text-sm"
                               >
                                 {{ event.notes }}
                               </p>
@@ -676,7 +658,7 @@
                           <button
                             type="button"
                             @click="handleClose"
-                            class="ml-auto rounded-xl border border-slate-200 px-4 py-3 font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                            class="ui-btn-secondary ml-auto"
                           >
                             Close
                           </button>

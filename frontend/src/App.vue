@@ -9,7 +9,7 @@
 
 <template>
   <div
-    class="flex min-h-screen flex-col bg-linear-to-br from-green-50 to-emerald-100 text-slate-800 selection:bg-emerald-500 selection:text-white dark:from-slate-950 dark:to-slate-900 dark:text-slate-100"
+    class="paper-bg text-plant-900 selection:bg-plant-500 dark:text-plant-100 flex min-h-screen flex-col selection:text-white"
   >
     <RouterView v-slot="{ Component }">
       <Transition name="fade" mode="out-in">

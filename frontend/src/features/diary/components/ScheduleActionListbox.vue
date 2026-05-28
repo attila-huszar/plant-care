@@ -79,7 +79,7 @@
     <div class="relative">
       <ComboboxLabel
         v-if="label"
-        class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300"
+        class="text-soil-600 dark:text-soil-300 mb-1 block text-xs font-medium"
       >
         {{ label }}
       </ComboboxLabel>
@@ -87,7 +87,7 @@
       <div class="relative">
         <ComboboxInput as="template" :display-value="displayValue">
           <input
-            class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 pr-9 text-sm text-slate-800 shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-100"
+            class="ui-input-compact pr-9"
             @input="onInput"
             @click="openOnInputClick(open, $event)"
             @blur="onBlur"
@@ -95,7 +95,7 @@
         </ComboboxInput>
 
         <ComboboxButton
-          class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400"
+          class="text-soil-400 absolute inset-y-0 right-0 flex items-center pr-3"
         >
           <ChevronIcon class="size-4" />
         </ComboboxButton>
@@ -103,7 +103,7 @@
 
       <ComboboxOptions
         v-if="filtered.length"
-        class="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-xl border border-slate-200 bg-white p-1 text-sm shadow-lg dark:border-slate-800 dark:bg-slate-900"
+        class="border-soil-200 bg-paper-light dark:border-plant-700 dark:bg-paper absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-xl border p-1 text-sm shadow-lg"
       >
         <ComboboxOption
           as="template"
@@ -116,8 +116,8 @@
             class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2"
             :class="
               active
-                ? 'bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-100'
-                : 'text-slate-700 dark:text-slate-200'
+                ? 'bg-plant-50 text-plant-900 dark:bg-plant-900/40 dark:text-plant-100'
+                : 'text-soil-700 dark:text-soil-200'
             "
           >
             <span
@@ -127,7 +127,7 @@
               {{ opt.label }}
             </span>
 
-            <span v-if="selected" class="text-emerald-600">✓</span>
+            <span v-if="selected" class="text-plant-600">✓</span>
           </li>
         </ComboboxOption>
       </ComboboxOptions>
