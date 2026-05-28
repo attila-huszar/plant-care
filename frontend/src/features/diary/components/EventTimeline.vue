@@ -251,7 +251,7 @@
                       rows="3"
                       maxlength="1000"
                       placeholder="e.g. watered thoroughly until runoff"
-                      class="ui-input-soft"
+                      class="ui-textarea"
                     />
                   </div>
 
